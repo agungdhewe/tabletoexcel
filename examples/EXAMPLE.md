@@ -1,6 +1,6 @@
-# Panduan Menjalankan Contoh (Examples & Demo)
+# Panduan Menjalankan Contoh (Examples)
 
-Halaman contoh dan demo menggunakan **ES Modules** (`import`) serta memuat biner **WebAssembly** (`.wasm`). Karena pembatasan keamanan CORS pada browser, file HTML tidak dapat dibuka langsung melalui protokol `file://`, melainkan harus dijalankan melalui HTTP server lokal.
+Halaman contoh menggunakan **ES Modules** (`import`) serta memuat biner **WebAssembly** (`.wasm`). Karena pembatasan keamanan CORS pada browser, file HTML tidak dapat dibuka langsung melalui protokol `file://`, melainkan harus dijalankan melalui HTTP server lokal.
 
 ---
 
@@ -18,14 +18,12 @@ python3 -m http.server 8080
 
 ## 2. Membuka Halaman di Browser
 
-Setelah server berjalan, buka salah satu URL berikut di browser:
+Setelah server berjalan, buka URL berikut di browser:
 
 - **Contoh DataView:**  
   `http://localhost:8080/examples/dataview.html`
-- **Demo Ledger Lengkap:**  
-  `http://localhost:8080/demo/`
 
-Klik tombol **Export Excel** / **Export to Excel (.xlsx)** untuk menguji ekspor tabel ke file `.xlsx`.
+Klik tombol **Export Excel** untuk menguji ekspor tabel ke file `.xlsx`.
 
 ---
 

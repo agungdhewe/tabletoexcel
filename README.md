@@ -35,8 +35,6 @@ Layer Rust dirancang sepenuhnya generik, sehingga penyesuaian tabel baru cukup d
 │   └── lib.rs
 ├── wrapper/
 │   └── tableToExcel.mjs
-├── demo/
-│   └── index.html
 ├── examples/
 │   ├── dataview.html
 │   ├── dataview.mjs

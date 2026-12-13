@@ -22,8 +22,6 @@ The Rust layer must remain completely generic so future HTML tables only need `d
 │   └── lib.rs
 ├── wrapper/
 │   └── tableToExcel.mjs
-├── demo/
-│   └── index.html
 ├── examples/
 │   ├── dataview.html
 │   ├── dataview.mjs
@@ -150,19 +148,8 @@ Konversi `Uint8Array` yang dikembalikan Rust menjadi `Blob` dengan MIME type `ap
 
 ---
 
-### 4. `demo/index.html`
-
-Buat halaman uji coba berisi tabel laporan keuangan (`#tbl_ledger` dengan `data-locale="id-ID"`) yang mencakup:
-- Header bertingkat dengan judul `colspan` serta header kolom berwarna.
-- Kode akun bertipe teks (`data-type="text"`).
-- Nilai nominal berformat Indonesia pada teks DOM (misal: `15.000.000,00` dan `(250.000,50)`) dengan `data-type="number" data-format="#,##0.00"`.
-- Baris total menggunakan formula Excel (`data-type="formula"`) dan garis batas bawah ganda (`data-border-bottom="double"`).
-- Tombol export yang memanggil `tableToExcel('#tbl_ledger')`.
-
----
-
 ## Execution & Verification Steps
-1. Scaffold `Cargo.toml`, `src/lib.rs`, `wrapper/tableToExcel.mjs`, and `demo/index.html`.
+1. Scaffold `Cargo.toml`, `src/lib.rs`, and `wrapper/tableToExcel.mjs`.
 2. Run `cargo check --target wasm32-unknown-unknown` to verify Rust compilation.
 3. Run `wasm-pack build --target web --release --out-dir ./dist/excel_exporter` to generate the `.wasm` and `.js` glue files.
 4. Copy `wrapper/tableToExcel.mjs` into `./dist/tableToExcel.mjs` with updated relative import path `./excel_exporter/excel_exporter.js`.
