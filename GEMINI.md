@@ -114,6 +114,7 @@ export async function tableToExcel(tableSelector, options = {})
 | `data-filename` | `<table>` | `"Laporan_Ledger"` | Nama file output `.xlsx` |
 | `data-sheet` | `<table>` | `"Ledger Summary"` | Nama worksheet |
 | `data-freeze-rows` | `<table>` | `"2"` | Jumlah baris header yang dikunci |
+| `data-freeze-cols` | `<table>` | `"1"` | Jumlah kolom kiri yang dikunci |
 | `data-locale` | `<table>`, `<tr>`, `<td>` | `"id-ID"` / `"en-US"` | Format parsing angka sumber di DOM |
 | `data-width` | `<col>`, `<th>`, `<td>` | `"25"` | Lebar kolom Excel |
 | `data-height` | `<tr>` | `"24"` | Tinggi baris Excel |
@@ -123,6 +124,7 @@ export async function tableToExcel(tableSelector, options = {})
 | `data-bold` / `data-italic` | `<tr>`, `<th>`, `<td>` | `"true"` | Cetak tebal / miring |
 | `data-wrap` | `<tr>`, `<th>`, `<td>` | `"true"` | Aktifkan *wrap text* |
 | `data-align` / `data-valign` | `<tr>`, `<th>`, `<td>` | `"right"` / `"middle"` | Perataan horizontal & vertikal |
+| `data-indent` | `<tr>`, `<th>`, `<td>` | `"1"` | Tingkat indentasi teks sel (*text indent*) |
 | `data-bg` / `data-color` | `<tr>`, `<th>`, `<td>` | `"#2F5597"` / `"#FFFFFF"` | Warna latar belakang & teks |
 | `data-size` | `<tr>`, `<th>`, `<td>` | `"11"` | Ukuran font |
 | `data-border*` | `<tr>`, `<th>`, `<td>` | `"thin"` / `"double"` | Gaya garis tepi (`border`, `border-top`, dll.) |

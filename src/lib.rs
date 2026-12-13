@@ -7,6 +7,7 @@ use wasm_bindgen::prelude::*;
 pub struct TableConfig {
     pub sheet_name: String,
     pub freeze_rows: Option<u32>,
+    pub freeze_cols: Option<u16>,
     #[serde(default)]
     pub col_widths: Vec<Option<f64>>,
     #[serde(default)]
@@ -39,6 +40,7 @@ pub struct CellStyle {
     pub num_format: Option<String>,
     pub align: Option<String>,
     pub valign: Option<String>,
+    pub indent: Option<u8>,
     pub bg_color: Option<String>,
     pub font_color: Option<String>,
     pub border: Option<String>,
@@ -109,6 +111,9 @@ fn build_format(style: Option<&CellStyle>) -> Format {
             "bottom" => fmt = fmt.set_align(FormatAlign::Bottom),
             _ => {}
         }
+    }
+    if let Some(indent) = s.indent {
+        fmt = fmt.set_indent(indent);
     }
     if let Some(ref bg) = s.bg_color {
         if let Some(color) = parse_hex_color(bg) {
@@ -199,12 +204,12 @@ pub fn export_html_table(config_js: JsValue) -> Result<Vec<u8>, JsValue> {
         .set_name(sheet_name)
         .map_err(|e| JsValue::from_str(&format!("Invalid sheet name: {}", e)))?;
 
-    if let Some(freeze) = config.freeze_rows {
-        if freeze > 0 {
-            worksheet
-                .set_freeze_panes(freeze, 0)
-                .map_err(|e| JsValue::from_str(&format!("Freeze panes error: {}", e)))?;
-        }
+    let freeze_rows = config.freeze_rows.unwrap_or(0);
+    let freeze_cols = config.freeze_cols.unwrap_or(0);
+    if freeze_rows > 0 || freeze_cols > 0 {
+        worksheet
+            .set_freeze_panes(freeze_rows, freeze_cols)
+            .map_err(|e| JsValue::from_str(&format!("Freeze panes error: {}", e)))?;
     }
 
     let mut occupied: HashSet<(u32, u16)> = HashSet::new();

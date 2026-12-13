@@ -13,7 +13,7 @@ Layer Rust dirancang sepenuhnya generik, sehingga penyesuaian tabel baru cukup d
 - **Tipe Data & Formula:** Mendukung `text`, `number`, dan `formula` (misal `=SUM(C3:C10)`).
 - **Normalisasi Angka Lokal (`id-ID` & `en-US`):** Otomatis membersihkan simbol mata uang (`Rp`, `IDR`, `$`), mengubah format negatif akuntansi `(1.500.000,00)` menjadi `-1500000.00`, serta menyesuaikan pemisah ribuan/desimal.
 - **Styling Lengkap:** Mendukung warna latar (`bg_color`), warna teks (`font_color`), ukuran & gaya font (`bold`, `italic`, `wrap`), perataan (`align`, `valign`), *number format*, dan *border* per sisi maupun seluruh sisi.
-- **Worksheet & Kolom:** Mendukung *freeze panes* (`data-freeze-rows`), tinggi baris (`data-height`), serta lebar kolom eksplisit (`data-width`) atau otomatis (*auto-fit* antara `10.0` hingga `50.0`).
+- **Worksheet & Kolom:** Mendukung *freeze panes* (`data-freeze-rows`, `data-freeze-cols`), tinggi baris (`data-height`), serta lebar kolom eksplisit (`data-width`) atau otomatis (*auto-fit* antara `10.0` hingga `50.0`).
 - **Pewarisan Atribut & Filter:** Sel `<th>`/`<td>` mewarisi atribut `data-*` dari `<tr>` induknya, dan elemen dengan `data-export-ignore="true"` akan diabaikan saat ekspor.
 
 ---
@@ -149,6 +149,7 @@ Selain contoh inline di atas, tersedia contoh halaman *data view* terpisah pada 
 | `data-filename` | `<table>` | `"Laporan_Ledger"` | Nama file output `.xlsx` |
 | `data-sheet` | `<table>` | `"Ledger Summary"` | Nama tab worksheet |
 | `data-freeze-rows` | `<table>` | `"2"` | Jumlah baris teratas yang dikunci (*freeze panes*) |
+| `data-freeze-cols` | `<table>` | `"1"` | Jumlah kolom kiri yang dikunci (*freeze panes*) |
 | `data-locale` | `<table>`, `<tr>`, `<td>` | `"id-ID"` / `"en-US"` | Format parsing angka sumber di DOM (default `"id-ID"`) |
 | `data-export-ignore` | `<tr>`, `<th>`, `<td>` | `"true"` | Mengabaikan baris atau sel saat ekspor |
 | `data-width` | `<col>`, `<th>`, `<td>` | `"25"` | Lebar kolom Excel |
@@ -159,6 +160,7 @@ Selain contoh inline di atas, tersedia contoh halaman *data view* terpisah pada 
 | `data-bold` / `data-italic` | `<tr>`, `<th>`, `<td>` | `"true"` | Cetak tebal / miring |
 | `data-wrap` | `<tr>`, `<th>`, `<td>` | `"true"` | Aktifkan *wrap text* |
 | `data-align` / `data-valign` | `<tr>`, `<th>`, `<td>` | `"right"` / `"middle"` | Perataan horizontal (`left`, `center`, `right`) & vertikal (`top`, `middle`, `bottom`) |
+| `data-indent` | `<tr>`, `<th>`, `<td>` | `"1"` | Tingkat indentasi teks sel (*text indent*) |
 | `data-bg` / `data-color` | `<tr>`, `<th>`, `<td>` | `"#2F5597"` / `"#FFFFFF"` | Warna latar belakang & warna teks (`#RRGGBB`) |
 | `data-size` | `<tr>`, `<th>`, `<td>` | `"11"` | Ukuran font |
 | `data-border*` | `<tr>`, `<th>`, `<td>` | `"thin"` / `"double"` | Gaya garis tepi (`data-border`, `data-border-top`, `data-border-bottom`, `data-border-left`, `data-border-right`) dengan nilai `thin`, `medium`, `thick`, `double`, `dashed`, `none` |

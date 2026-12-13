@@ -114,6 +114,8 @@ export async function tableToExcel(tableSelector, options = {}) {
         || 'Sheet1';
     const freezeRowsAttr = options.freezeRows ?? parseInt(table.getAttribute('data-freeze-rows') || '0', 10);
     const freezeRows = Number.isNaN(freezeRowsAttr) ? 0 : freezeRowsAttr;
+    const freezeColsAttr = options.freezeCols ?? parseInt(table.getAttribute('data-freeze-cols') || '0', 10);
+    const freezeCols = Number.isNaN(freezeColsAttr) ? 0 : freezeColsAttr;
     const tableLocale = options.locale
         || table.getAttribute('data-locale')
         || 'id-ID';
@@ -164,6 +166,10 @@ export async function tableToExcel(tableSelector, options = {}) {
                 num_format: getAttr(cell, tr, 'data-format') || undefined,
                 align: getAttr(cell, tr, 'data-align') || undefined,
                 valign: getAttr(cell, tr, 'data-valign') || undefined,
+                indent: (() => {
+                    const v = parseInt(getAttr(cell, tr, 'data-indent') || '', 10);
+                    return Number.isNaN(v) || v < 0 ? undefined : v;
+                })(),
                 bg_color: getAttr(cell, tr, 'data-bg') || undefined,
                 font_color: getAttr(cell, tr, 'data-color') || undefined,
                 border: getAttr(cell, tr, 'data-border') || undefined,
@@ -194,6 +200,7 @@ export async function tableToExcel(tableSelector, options = {}) {
     const config = {
         sheet_name: sheetName,
         freeze_rows: freezeRows > 0 ? freezeRows : undefined,
+        freeze_cols: freezeCols > 0 ? freezeCols : undefined,
         col_widths: colWidths,
         rows,
     };
