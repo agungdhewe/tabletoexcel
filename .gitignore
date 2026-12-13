@@ -12,3 +12,8 @@ Thumbs.db
 
 # Logs & temp
 *.log
+
+
+# to distribute
+tabletoexcel.zip
+
