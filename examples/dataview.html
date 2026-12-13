@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataView Export Example</title>
+    <link rel="stylesheet" href="./dataview.css">
+</head>
+<body>
+    <main class="container">
+        <header class="header">
+            <div>
+                <h1>Data Penjualan Bulanan</h1>
+                <p class="subtitle">Contoh integrasi DataView dengan <code>tableToExcel.mjs</code></p>
+            </div>
+            <button id="btn-export-dataview" class="btn-primary">Export Excel</button>
+        </header>
+
+        <div class="table-wrapper">
+            <table id="tbl_dataview"
+                   data-filename="Data_Penjualan"
+                   data-sheet="Penjualan"
+                   data-freeze-rows="1"
+                   data-locale="id-ID">
+                <colgroup>
+                    <col data-width="14">
+                    <col data-width="28">
+                    <col data-width="14">
+                    <col data-width="20">
+                    <col data-width="22">
+                </colgroup>
+                <thead>
+                    <tr data-height="24"
+                        data-bold="true"
+                        data-align="center"
+                        data-valign="middle"
+                        data-bg="#1E293B"
+                        data-color="#FFFFFF"
+                        data-border="thin">
+                        <th>ID Transaksi</th>
+                        <th>Nama Produk</th>
+                        <th>Qty</th>
+                        <th>Harga Satuan</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-border="thin">
+                        <td class="center" data-type="text" data-align="center">TRX-001</td>
+                        <td>Lisensi Enterprise</td>
+                        <td class="right" data-type="number" data-format="0" data-align="right">5</td>
+                        <td class="right" data-type="number" data-format="#,##0.00" data-align="right">Rp 2.500.000,00</td>
+                        <td class="right" data-type="formula" data-value="=C2*D2" data-format="#,##0.00" data-align="right">12.500.000,00</td>
+                    </tr>
+                    <tr data-border="thin">
+                        <td class="center" data-type="text" data-align="center">TRX-002</td>
+                        <td>Dukungan Teknis Tahunan</td>
+                        <td class="right" data-type="number" data-format="0" data-align="right">2</td>
+                        <td class="right" data-type="number" data-format="#,##0.00" data-align="right">Rp 1.750.000,00</td>
+                        <td class="right" data-type="formula" data-value="=C3*D3" data-format="#,##0.00" data-align="right">3.500.000,00</td>
+                    </tr>
+                    <tr data-border="thin">
+                        <td class="center" data-type="text" data-align="center">TRX-003</td>
+                        <td>Pelatihan Tim</td>
+                        <td class="right" data-type="number" data-format="0" data-align="right">3</td>
+                        <td class="right" data-type="number" data-format="#,##0.00" data-align="right">Rp 1.200.000,00</td>
+                        <td class="right" data-type="formula" data-value="=C4*D4" data-format="#,##0.00" data-align="right">3.600.000,00</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr data-height="22"
+                        data-bold="true"
+                        data-bg="#F1F5F9"
+                        data-border-top="thin"
+                        data-border-bottom="double"
+                        data-border-left="thin"
+                        data-border-right="thin">
+                        <td colspan="4" class="right" data-align="right">Grand Total</td>
+                        <td class="right" data-type="formula" data-value="=SUM(E2:E4)" data-format="#,##0.00" data-align="right">19.600.000,00</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </main>
+
+    <script type="module" src="./dataview.mjs"></script>
+</body>
+</html>

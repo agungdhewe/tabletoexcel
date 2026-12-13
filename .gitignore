@@ -1,2 +1,13 @@
 .DS_Store
+Thumbs.db
 
+# Rust / Cargo
+/target/
+**/*.rs.bk
+
+# wasm-pack / Build outputs
+/pkg/
+
+
+# Logs & temp
+*.log
